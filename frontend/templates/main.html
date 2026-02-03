@@ -1,0 +1,349 @@
+{% extends "base.html" %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block extra_scripts %}
+<script type="module" src="{{url_for('static', filename='js/main.js')}}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="mb-2">
+    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#mainYukModal"
+      data-whatever="@mdo">Main
+      yuk Qo'shish</button>
+  </div>
+  <div class="table_section padding_infor_info">
+    <div class="table-responsive">
+      <table class="table table-custom" id="main_yuk-table">
+        <thead>
+          <tr>
+            <th>Ism-familya</th>
+            <th>Firma</th>
+            <th>Yuk turi</th>
+            <th>Parametr</th>
+            <th>Measurement</th>
+            <th>Qoldi</th>
+            <th>Sana</th>
+            <th>Actions</th>
+            <th>Share</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in table_data.data %}
+          <tr id="rowMain-{{ item.id }}">
+            <td>{{ item.name }}</td>
+            <td>{{ item.firma }}</td>
+            <td>{{ item.yuk_turi }}</td>
+            <td>{{ item.parametr }}</td>
+            <td>{{ item.measurement }}</td>
+            <td>{{ item.qoldi }}</td>
+            <td>{{ item.sana }}</td>
+            <td class="text-center">
+              <div class="action-icons" style="margin-left: -50px;">
+                <i class="fa fa-trash trash-icon" data-id="{{ item.id }}" endpoint="/api/main_yuk/"
+                  data-rowID="rowMain"></i>
+                <i 
+                  class="fa fa-edit edit-icon" 
+                  data-id="{{ item.id }}" 
+                  data-rowID="rowMain" 
+                  data-formID="editMainForm"
+                  data-endpoint="/api/main_yuk_all/" 
+                  data-toggle="modal" 
+                  data-target="#editMainModal">
+                </i>
+
+              </div>
+            </td>
+            <td class="text-center">
+              <button 
+                class="share-button" 
+                data-id="{{ item.id }}"
+                data-formID="shareForm"
+                data-endpoint="/api/main_yuk_all/"
+                data-toggle="modal" 
+                data-target="#shareModal">
+                <i class="fa fa-share share-icon"></i>Share
+              </button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between mt-1">
+    <button class="btn btn-secondary prev-page" table="main_yuk" endpoint="/api/main_yuk" {% if not
+      table_data.pagination.prev_page %}disabled{% endif %}>
+      &laquo; Previous
+    </button>
+
+    <span class="align-self-center">Page <span class="current-page-main_yuk">{{ table_data.pagination.current_page
+        }}</span></span>
+
+    <button class="btn btn-primary next-page" table="main_yuk" endpoint="/api/main_yuk" {% if not
+      table_data.pagination.next_page %}disabled{% endif %}>
+      Next &raquo;
+    </button>
+  </div>
+
+</div>
+
+<div class="modal fade" id="editMainModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Item</h5>
+        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <form id="editMainForm">
+        <div class="modal-body">
+
+          <input type="hidden" id="idMain" name="idMain" required>
+
+          <label for="edit-user" class="mt-2">Kimga:</label>
+          <select id="edit-user" class="form-control" name='userID'>
+            {% for user in users %}
+            <option value="{{ user.hemis_id }}">{{ user.name }}</option>
+            {% endfor %}
+          </select>
+
+          <input type="hidden" id="edit-name" name="userName">
+
+          <label for="edit-firma">Firma:</label>
+          <input type="text" id="edit-firma" name="firma" class="form-control">
+
+          <label for="edit-yuk" class="mt-2">Yuk Turi:</label>
+          <select id="edit-yuk" class="form-control" name="yuk">
+            {% for yuk in yuk_turi.data %}
+            <option value="{{ yuk.id }}">{{ yuk.name }}</option>
+            {% endfor %}
+          </select>
+
+          <label for="edit-parametr" class="mt-2">Parametr:</label>
+          <select id="edit-parametr" class="form-control" name="parametr">
+            {% for item in parametr.data %}
+            <option value="{{ item.id }}">{{ item.name }}</option>
+            {% endfor %}
+          </select>
+
+          <label for="edit-measument">Measurement:</label>
+          <input type="number" id="edit-measurement" name="measurement" class="form-control">
+
+          <label for="edit-qoldi">Qoldi:</label>
+          <input type="number" id="edit-qoldi" name="qoldi" class="form-control">
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button 
+            class="btn btn-success edit_btn" type="button" data-id="idMain" data-rowID="rowMain"
+            data-formID="editMainForm" data-endpoint="/api/main_yuk/">
+            Edit
+          </button>
+
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="shareModal" tabindex="-1" role="dialog" aria-labelledby="shareModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <form id="shareForm" method="POST">
+        <div class="modal-body">
+
+
+          <input type="hidden" id="main_yuk_id" name="main_yuk_id">
+          <input type="hidden" id="main_user_name" name="main_user_name">
+          <input type="hidden" id="measurement_1" name="measurement_1">
+          <input type="hidden" id="firma" name="firma" >
+          <input type="hidden" id="yuk_turi" name="yuk_turi">
+          <input type="hidden" id="parametr" name="parametr">
+
+
+          <!-- 1. Kimga -->
+          <div style="position: relative; width: 100%;">
+            <label for="sector-input">Sektorni tanlang</label>
+            <input class="custom-select" type="text" id="sector-input" name="sector" list="get-all-sectors"
+              placeholder="Sektor tanlang" style="width: 100%; padding-right: 30px;">
+
+            <button type="button" id="clear-sector">
+              ✖
+            </button>
+
+            <datalist id="get-all-sectors">
+              {% for sector in get_all_sectors %}
+              <option value="{{ sector.name }}" data-id="{{ sector.id }}"></option>
+              {% endfor %}
+            </datalist>
+          </div>
+
+          <div>
+            <label for="share-user" class="mt-2">Xodim:</label>
+            <div class="custom-select">
+              <i class="fa fa-user"></i>
+              <select id="share-user" name="yuk_user_id" class="form-control" required>
+                <option selected disabled>Xodimlar</option>
+              </select>
+            </div>
+          </div>
+
+          <br>
+
+          <div class="custom-input">
+            <label for="measurement_2" class="mt-2"></label>
+            <i class="fa fa-balance-scale"></i> <!-- Example icon for measurement -->
+            <label for="measurement_2">Miqdor:</label>
+            <input type="number" id="measurement_2" name="measurement_2" required>
+          </div>
+
+          <br>
+
+          <div class="custom-input">
+            <label for="share-inventar" class="mt-2"></label>
+            <i class="fa fa-barcode"></i> <!-- Example icon for inventory number -->
+            <label for="share-inventar">Inventar Raqam:</label>
+            <input type="text" id="share-inventar" name="inventar" required>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button 
+            type="button" 
+            class="btn btn-primary insert-btn"
+            data-formID="shareForm" 
+            data-endpoint="/api/yuk_berilgan">
+            Share
+          </button>
+
+        </div>
+
+        <!-- <div>
+                        <label for="get-all-sectors" class="mt-2">Sektorlar:</label>
+                        <div>
+                          <select id="get-all-sectors" class="form-control">
+                            <option value="" selected disabled>Sektorlar</option>
+                            {% for sector in get_all_sectors %}
+                            <option value="{{ sector.id }}">{{ sector.name }}</option>
+                            {% endfor %}
+                          </select>
+                        </div>
+                      </div> -->
+
+        <!-- <div>
+                        <label for="search-faculty" class="mt-2">Kimga tayinlamoq:</label>
+                        <div style="display: flex; ">
+                          <input type="text" id="search-faculty" class="form-control custom-select" placeholder="Fakultetni qidiring"
+                            list="faculty-list">
+
+                          <button type="button" id="clear-search" class="btn btn-sm btn-light" style="display: none;">
+                            ✖️
+                          </button>
+                        </div> -->
+        <!-- 
+                        <datalist id="faculty-list">
+                          {% for faculty in hemisfaculties %}
+                          <option value="{{ faculty.name }}" data-id="{{ faculty.id }}"></option>
+                          {% endfor %}
+                        </datalist>
+                      </div> -->
+
+        <!-- <div>
+                        <label for="share-speciality" class="mt-2">Kafedra:</label>
+                        <div class="custom-select">
+                          <i class="fa fa-university"></i>
+                          <select id="share-speciality" class="form-control">
+                            <option selected disabled>Kafedralar</option>
+                          </select>
+                        </div>
+                      </div> -->
+      </form>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<!-- main_yuk add -->
+<div class="modal fade" id="mainYukModal" tabindex="-1" role="dialog" aria-labelledby="mainYukModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Add New Record</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="mainForm" method="POST">
+          <div class="form-group">
+            <label for="name" class="col-form-label">Name:</label>
+            <select class="form-control" id="name" name="name" required>
+              <option value="">---Userni Tanlang---</option>
+              {% for user in users %}
+              <option value="{{ user.hemis_id }}|{{ user.name }}">{{ user.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="yuk_turi_id" class="col-form-label">Yuk Turi:</label>
+            <select class="form-control" id="yuk_turi_id" name="yuk_turi_id" required>
+              <option value="">---Tanglang Yuk Turi---</option>
+              {% for item in yuk_turi.data %}
+              <option value="{{ item.id }}">{{ item.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="parametr_id" class="col-form-label">Parametr:</label>
+            <select class="form-control" id="parametr_id" name="parametr_id" required>
+              <option value="">---Tanlang Parametr---</option>
+              {% for item in parametr.data %}
+              <option value="{{ item.id }}">{{ item.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="measurement" class="col-form-label">Measurement:</label>
+            <input type="text" class="form-control" id="measurement" name="measurement" required>
+          </div>
+
+          <div class="form-group">
+            <label for="firma" class="col-form-label">Firma:</label>
+            <input type="text" class="form-control" id="firma" name="firma" required>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary insert-btn" data-formID="mainForm" data-endpoint="/api/main_yuk"
+          redirectUrl="/profile">
+          Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+<script src="{{url_for('static', filename='js/scripts.js')}}"></script>

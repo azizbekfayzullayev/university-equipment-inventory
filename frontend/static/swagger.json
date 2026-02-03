@@ -1,0 +1,759 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+      "title": "univer-storage",
+      "version": "1.0.0"
+    },
+    "paths": {
+      "/api/hemis_user": {
+      "get": {
+        "summary": "Get user details from Hemis system",
+        "description": "Fetch user details based on JSHIR or Passport number.",
+        "parameters": [
+          {
+            "name": "jshir",
+            "in": "query",
+            "required": true,
+            "description": "JSHIR of the user",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pass_number",
+            "in": "query",
+            "required": true ,
+            "description": "Passport number of the user",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User details fetched successfully.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "jshir": "1234567890",
+                  "pass_number": "AB1234567",
+                  "name": "John Doe",
+                  "date_of_birth": "1990-01-01"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request. Parameters missing or incorrect."
+          },
+          "500": {
+            "description": "Internal server error."
+          }
+        }
+      }
+    }
+      ,
+      "/api/main_yuk": {
+        "get": {
+          "summary": "get_main_yuk",
+          "responses": {
+            "200": {
+              "description": "Successful response"
+            }
+          }
+        },
+        "post": {
+          "summary": "add_main_yuk",
+          "responses": {
+            "200": {
+              "description": "Successful response"
+            }
+          },
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "example": {
+                    "name": "Sample Item",
+                    "hemis_id": 101,
+                    "yuk_turi_id": 5,
+                    "parametr_id": 3,
+                    "measurement": 12.5,
+                    "berilgan_sana": "2024-11-11 14:30:00",
+                    "qoldi_aggregate": 100.0,
+                    "firma": "Sample Firma"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/main_yuk/{id}": {
+        "get": {
+          "summary": "Get a main_yuk record by ID",
+          "description": "Fetches the details of a main_yuk record by its ID. If no ID is provided, all records are fetched.",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "description": "ID of the main_yuk record to fetch.",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "id": { "type": "integer" },
+                      "name": { "type": "string" },
+                      "hemis_id": { "type": "integer" },
+                      "yuk_turi_id": { "type": "integer" },
+                      "parametr_id": { "type": "integer" },
+                      "measurement": { "type": "integer" },
+                      "berilgan_sana": { "type": "string", "format": "date" },
+                      "qoldi_aggregate": { "type": "integer" },
+                      "firma": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Record not found."
+            }
+          }
+        },
+        "put": {
+          "summary": "Update a main_yuk record",
+          "description": "Update the details of an existing main_yuk record by its ID.",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "description": "ID of the main_yuk record to update.",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "hemis_id": {
+                      "type": "integer"
+                    },
+                    "yuk_turi_id": {
+                      "type": "integer"
+                    },
+                    "parametr_id": {
+                      "type": "integer"
+                    },
+                    "measurement": {
+                      "type": "number",
+                      "format": "float"
+                    },
+                    "berilgan_sana": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "qoldi_aggregate": {
+                      "type": "integer"
+                    },
+                    "firma": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Record updated successfully."
+            },
+            "404": {
+              "description": "Record not found."
+            }
+          }
+        },
+        "delete": {
+          "summary": "Delete a record from main_yuk",
+          "description": "Deletes a record from the `main_yuk` table by ID.",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "description": "The ID of the record to delete",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Record deleted successfully",
+              "content": {
+                "application/json": {
+                  "example": {
+                    "message": "Record deleted successfully"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Record not found"
+            },
+            "500": {
+              "description": "Internal server error"
+            }
+          }
+        }
+      },
+      
+      "/api/texnika": {
+        "get": {
+          "summary": "get_texnika",
+          "responses": {
+            "200": {
+              "description": "Successful response"
+            }
+          }
+        },
+        "post": {
+          "summary": "add_texnika",
+          "responses": {
+            "200": {
+              "description": "Successful response"
+            }
+          },
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "example": {
+                    "nomi": "texnika2"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/texnika/{id}": {
+        "get": {
+          "summary": "get_texnika_by_id",
+          "responses": {
+            "200": {
+              "description": "Successful response"
+            }
+          },
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": false,
+              "description": "The ID of the resource to fetch. If not provided, fetches all resources.",
+              "schema": {
+                "type": "integer",
+                "nullable": true
+              }
+            }
+          ]
+        },
+        "put": {
+          "summary": "Update a texnika record",
+          "description": "Update the details of an existing texnika record by its ID.",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "description": "ID of the texnika record to update.",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "nomi": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Record updated successfully."
+            },
+            "404": {
+              "description": "Record not found."
+            }
+          }
+        },
+        "delete": {
+          "summary": "Delete a record from texnika",
+          "description": "Deletes a record from the `texnika` table by ID.",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "description": "The ID of the record to delete",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Record deleted successfully",
+              "content": {
+                "application/json": {
+                  "example": {
+                    "message": "Record deleted successfully"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Record not found"
+            },
+            "500": {
+              "description": "Internal server error"
+            }
+          }
+        }
+      },
+      "/api/parametr": {
+        "get": {
+          "summary": "get_parametr",
+          "responses": {
+            "200": {
+              "description": "Successful response"
+            }
+          }
+        },
+        "post": {
+          "summary": "add_parametr",
+          "responses": {
+            "200": {
+              "description": "Successful response"
+            }
+          },
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "example": {
+                    "nomi": "My data"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/parametr/{id}": {
+        "get": {
+          "summary": "get_parametr_by_id",
+          "responses": {
+            "200": {
+              "description": "Successful response"
+            }
+          },
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": false,
+              "description": "The ID of the resource to fetch. If not provided, fetches all resources.",
+              "schema": {
+                "type": "integer",
+                "nullable": true
+              }
+            }
+          ]
+        },
+        "put": {
+          "summary": "Update a parametr record",
+          "description": "Update the details of an existing parametr record by its ID.",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "description": "ID of the parametr record to update.",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "nomi": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Record updated successfully."
+            },
+            "404": {
+              "description": "Record not found."
+            }
+          }
+        },
+        "delete": {
+          "summary": "Delete a record from parametr",
+          "description": "Deletes a record from the `parametr` table by ID.",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "description": "The ID of the record to delete",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Record deleted successfully",
+              "content": {
+                "application/json": {
+                  "example": {
+                    "message": "Record deleted successfully"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Record not found"
+            },
+            "500": {
+              "description": "Internal server error"
+            }
+          }
+        }
+      },
+      "/api/yuk_berilgan": {
+        "get": {
+          "summary": "get_yuk_berilgan",
+          "responses": {
+            "200": {
+              "description": "Successful response"
+            }
+          }
+        },
+        "post": {
+          "summary": "add_yuk_berilgan",
+          "responses": {
+            "200": {
+              "description": "Successful response"
+            }
+          },
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "example": {
+                    "name": "John Doe",
+                    "main_person_id": 101,
+                    "name_kimga": "Jane Smith",
+                    "hemis_id": 202,
+                    "measurement_berdi": 15.5,
+                    "deparmentJSON": null,
+                    "akt_ustanovlen": 1,
+                    "inventar_number": "INV-12345"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/yuk_berilgan/{id}": {
+        "get": {
+          "summary": "get_yuk_berilgan_by_id",
+          "responses": {
+            "200": {
+              "description": "Successful response"
+            }
+          },
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": false,
+              "description": "The ID of the resource to fetch. If not provided, fetches all resources.",
+              "schema": {
+                "type": "integer",
+                "nullable": true
+              }
+            }
+          ]
+        },
+        "put": {
+          "summary": "Update a yuk_berilgan record",
+          "description": "Update the details of an existing yuk_berilgan record by its ID.",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "description": "ID of the yuk_berilgan record to update.",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "main_person_id": {
+                      "type": "integer"
+                    },
+                    "name_kimga": {
+                      "type": "string"
+                    },
+                    "hemis_id": {
+                      "type": "integer"
+                    },
+                    "measurement_berdi": {
+                      "type": "number",
+                      "format": "float"
+                    },
+                    "deparmentJSON": {
+                      "type": "object"
+                    },
+                    "akt_ustanovlen": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "inventar_number": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Record updated successfully."
+            },
+            "404": {
+              "description": "Record not found."
+            }
+          }
+        },
+        "delete": {
+          "summary": "Delete a record from yuk_berilgan",
+          "description": "Deletes a record from the `yuk_berilgan` table by ID.",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "description": "The ID of the record to delete",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Record deleted successfully",
+              "content": {
+                "application/json": {
+                  "example": {
+                    "message": "Record deleted successfully"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Record not found"
+            },
+            "500": {
+              "description": "Internal server error"
+            }
+          }
+        }
+      },
+      "/api/yuk_turi": {
+        "get": {
+          "summary": "get_yuk_turi",
+          "responses": {
+            "200": {
+              "description": "Successful response"
+            }
+          }
+        },
+        "post": {
+          "summary": "add_yuk_turi",
+          "responses": {
+            "200": {
+              "description": "Successful response"
+            }
+          },
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "example": {
+                    "nomi": "HDD",
+                    "texnika_id": 5
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/yuk_turi/{id}": {
+        "get": {
+          "summary": "get_yuk_turi_by_id",
+          "responses": {
+            "200": {
+              "description": "Successful response"
+            }
+          },
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": false,
+              "description": "The ID of the resource to fetch. If not provided, fetches all resources.",
+              "schema": {
+                "type": "integer",
+                "nullable": true
+              }
+            }
+          ]
+        },
+        "put": {
+          "summary": "Update a yuk_turi record",
+          "description": "Update the details of an existing yuk_turi record by its ID.",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "description": "ID of the yuk_turi record to update.",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "nomi": {
+                      "type": "string"
+                    },
+                    "texnika_id": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Record updated successfully."
+            },
+            "404": {
+              "description": "Record not found."
+            }
+          }
+        },
+        "delete": {
+          "summary": "Delete a record from yuk_turi",
+          "description": "Deletes a record from the `yuk_turi` table by ID.",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "description": "The ID of the record to delete",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Record deleted successfully",
+              "content": {
+                "application/json": {
+                  "example": {
+                    "message": "Record deleted successfully"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Record not found"
+            },
+            "500": {
+              "description": "Internal server error"
+            }
+          }
+        }
+      }
+    }
+  }
+  

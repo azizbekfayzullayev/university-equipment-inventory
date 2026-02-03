@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Yuk Dashboard{% endblock %}
+
+{% block extra_scripts %}
+<script type="module" src="{{url_for('static', filename='js/yuk_berilgan.js')}}"></script>
+{% endblock %}
+
+{% block content %}
+
+
+<div class="container-fluid">
+
+   <div class="mb-2">
+      <h2>Yuk panel, Hello {{ user_info.firstname }}</h2>
+   </div>
+
+
+   <div class="table_section padding_infor_info">
+      <div class="table-responsive">
+         <table class="table table-custom" id="yuk_berilgan-table">
+            <thead>
+               <tr class="text-center">
+                  <th>kim berdi</th>
+                  <th>kimga</th>
+                  <th>yuk turi</th>
+                  <th>parametr</th>
+                  <th>miqdor</th>
+                  <th>firma</th>
+                  <th>inventar raqam</th>
+                  <th>Sana</th>
+                  <th>Actions</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for item in table_data.data %}
+               <tr id="rowYuk-{{ item.id }}" class="text-center">
+                  <td>{{ item.name }}</td>
+                  <td>{{ item.name_kimga }}</td>
+                  <td>{{ item.deparmentJSON.yuk_turi }}</td>
+                  <td>{{ item.deparmentJSON.parametr }}</td>
+                  <td>{{ item.measurement_berdi }}</td>
+                  <td>{{ item.deparmentJSON.firma }}</td>
+                  <td>{{ item.inventar_number }}</td>
+                  <td>{{ item.sana }}</td>
+                  <td>
+                     <div class="action-icons">
+                        <i class="fa fa-trash trash-icon" data-id="{{ item.id }}" endpoint="/api/yuk_berilgan/"
+                           data-rowID="rowYuk" title="Delete"></i>
+
+                     </div>
+                  </td>
+               </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   </div>
+
+   <div class="d-flex justify-content-between mt-1">
+      <button class="btn btn-secondary prev-page" table="yuk_berilgan" endpoint="/api/yuk_berilgan" {% if not
+         table_data.pagination.prev_page %}disabled{% endif %}>
+         &laquo; Previous
+      </button>
+
+      <span class="align-self-center">Page <span class="current-page-yuk_berilgan">{{ table_data.pagination.current_page
+            }}</span></span>
+
+      <button class="btn btn-primary next-page" table="yuk_berilgan" endpoint="/api/yuk_berilgan" {% if not
+         table_data.pagination.next_page %}disabled{% endif %}>
+         Next &raquo;
+      </button>
+   </div>
+
+</div>
+{% endblock %}

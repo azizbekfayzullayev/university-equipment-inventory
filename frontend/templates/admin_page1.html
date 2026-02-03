@@ -1,0 +1,447 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block extra_scripts %}
+<script type="module" src="{{url_for('static', filename='js/admin.js')}}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="tables-container">
+  <!-- texnika table -->
+  <div class="table-wrapper">
+    <div class="d-flex justify-content-between mb-0">
+      <div>
+        <h2 class="admin-h">Texnika</h2>
+      </div>
+      <div class="text-end">
+        <button type="button" class="btn btn-primary ms-auto" data-toggle="modal" data-target="#secondModal">
+          Texnika Add
+        </button>
+      </div>
+    </div>
+
+    <div class="table_section table-responsive">
+      <div class="table table-hover">
+        <table class="styled-table table" id="texnika-table">
+          <thead>
+            <tr>
+              <th>id</th>
+              <th>name</th>
+              <th>action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in texnika.data %}
+            <tr id="rowTexnika-{{ item.id }}">
+              <td>{{ item.id }}</td>
+              <td>{{ item.name }}</td>
+              <td>
+                <i class="fa fa-trash trash-icon" data-id="{{ item.id }}" data-rowID="rowTexnika"
+                  endpoint="/api/texnika/"></i>
+                <i class="fa fa-edit edit-icon" data-toggle="modal" data-id="{{ item.id }}"
+                  data-target="#texnikaModal_{{ item.id }}" endpoint="/api/texnika/"></i>
+
+                <!-- <div class="modal fade" id="texnikaModal_{{ item.id }}" tabindex="-1" role="dialog"
+                  aria-labelledby="secondModalLabel" aria-hidden="true">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="secondModalLabel">Add New Record</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                          <span aria-hidden="true">&times;</span>
+                        </button>
+                      </div>
+                      <div class="modal-body">
+                        <p>Texnika qo'shish</p>
+                        <form id="texnikaForm_{{ item.id }}" method="POST">
+                          <div class="form-group">
+                            <label for="newInput" class="col-form-label">Texnika name</label>
+                            <input type="text" class="form-control" id="newInput_{{item.id}}" name="nomi" required
+                              value="{{ item.name}}">
+                          </div>
+                        </form>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button 
+                          class="btn btn-success edit_btn" 
+                          type="button" 
+                          data-id="{{ item.id}}"
+                          data-rowID = "rowTexnika"
+                          data-formID="texnikaForm_{{ item.id }}" 
+                          data-endpoint="/api/texnika/"
+                          data-redirectUrl="/admin">
+                          qo'shish</button>
+                      </div>
+                    </div>
+                  </div>
+                </div> -->
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Pagination Buttons -->
+    <div class="d-flex justify-content-between mt-1">
+      <button class="btn btn-secondary prev-page" table="texnika" endpoint="/api/texnika" {% if not
+        texnika.pagination.prev_page %}disabled{% endif %}>
+        &laquo; Previous
+      </button>
+
+      <span class="align-self-center">Page <span class="current-page">{{ texnika.pagination.current_page
+          }}</span></span>
+
+      <button class="btn btn-primary next-page" table="texnika" endpoint="/api/texnika" {% if not
+        texnika.pagination.next_page %}disabled{% endif %}>
+        Next &raquo;
+      </button>
+
+    </div>
+  </div>
+
+  <!-- parametr table -->
+  <div class="table-wrapper">
+    <div class="d-flex justify-content-between mb-0">
+      <div>
+        <h2 class="admin-h">parametr</h2>
+      </div>
+      <div class="text-end">
+        <button type="button" class="btn btn-primary ms-auto" data-toggle="modal" data-target="#thirdModal">Parametr
+          Qo'shish</button>
+      </div>
+    </div>
+
+    <div class="table_section table-responsive">
+      <div class="table table-hover">
+        <table class="styled-table table" id="parametr-table">
+          <thead>
+            <tr>
+              <th>id</th>
+              <th>name</th>
+              <th>action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in parametr.data %}
+            <tr id="rowParametr-{{ item.id }}">
+              <td>{{ item.id }}</td>
+              <td>{{ item.name }}</td>
+              <td>
+                <i class="fa fa-trash trash-icon" data-id="{{ item.id }}" data-rowID="rowParametr"
+                  endpoint="/api/parametr/"></i>
+                <i class="fa fa-edit edit-icon" data-toggle="modal" data-id="{{ item.id }}"
+                  data-target="#parametrModal_{{ item.id }}" endpoint="/api/parametr/"></i>
+
+                <div class="modal fade" id="parametrModal_{{ item.id }}" tabindex="-1" role="dialog"
+                  aria-labelledby="parametrModalLabel" aria-hidden="true">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="parametrModalLabel">Edit row</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                          <span aria-hidden="true">&times;</span>
+                        </button>
+                      </div>
+                      <div class="modal-body">
+                        <p>Parametr edit</p>
+                        <form id="parametrForm_{{ item.id }}" method="POST">
+                          <div class="form-group">
+                            <label for="newInput" class="col-form-label">Parametr name</label>
+                            <input type="text" class="form-control" id="newInput_{{item.id}}" name="nomi" required
+                              value="{{ item.name}}">
+                          </div>
+                        </form>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button class="btn btn-success edit_btn" type="button" data-id="{{ item.id }}"
+                          data-rowID="rowParametr" data-formID="parametrForm_{{ item.id }}"
+                          data-endpoint="/api/parametr/" data-redirectUrl="/admin">
+                          qo'shish</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-1">
+      <button class="btn btn-secondary prev-page" table="parametr" endpoint="/api/parametr" {% if not
+        parametr.pagination.prev_page %}disabled{% endif %}>
+        &laquo; Previous
+      </button>
+
+      <span class="align-self-center">Page <span class="current-page">{{ parametr.pagination.current_page
+          }}</span></span>
+
+      <button class="btn btn-primary next-page" table="parametr" endpoint="/api/parametr" {% if not
+        parametr.pagination.next_page %}disabled{% endif %}>
+        Next &raquo;
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal fade" id="texnikaModal" tabindex="-1" role="dialog" aria-labelledby="secondModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="secondModalLabel">Add New Record</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Texnika qo'shish</p>
+        <form id="texnikaForm_{{ item.id }}" method="POST">
+          <div class="form-group">
+            <label for="newInput" class="col-form-label">Texnika name</label>
+            <input type="text" class="form-control" id="inputTexnika" name="nomi" required>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button 
+          class="btn btn-success edit_btn" 
+          type="button" 
+          data-rowID="rowTexnika"
+          data-formID="texnikaForm" 
+          data-endpoint="/api/texnika/">
+          qo'shish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- yuk turi table -->
+<div class="tables-container mt-4">
+  <div class="table-wrapper-yuk">
+    <div class="d-flex justify-content-between mb-0">
+      <div>
+        <h2 class="admin-h">yuk_turi</h2>
+      </div>
+      <div class="text-end">
+        <button type="button" class="btn btn-primary ms-auto" data-toggle="modal" data-formdata="yukForm"
+          endpoint="/api/yuk_turi" data-target="#yukModal">
+          Yuk turi Qo'shish</button>
+      </div>
+    </div>
+
+    <div class="table_section table-responsive">
+      <div class="table table-hover">
+        <table class="styled-table table" id="yuk_turi-table">
+          <thead>
+            <tr>
+              <th>id</th>
+              <th>name</th>
+              <th>Categoriya</th>
+              <th>action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- error need to fix here with json load -->
+            {% for item in yuk_turi.data %}
+            <tr id="rowYuk-{{ item.id }}">
+              <td>{{ item.id }}</td>
+              <td>{{ item.name }}</td>
+              <td>{{ item.category }}</td>
+              <td>
+                <!-- <button class="btn btn-danger delete-btn" data-id="{{ item.id }}">Delete</button> -->
+                <i class="fa fa-trash trash-icon" data-id="{{ item.id }}" data-rowID="rowYuk"
+                  endpoint="/api/yuk_turi/"></i>
+                <i class="fa fa-edit edit-icon" role="button" data-toggle="modal" id="yukTuri"
+                  data-target="#editYukModal_{{ item.id }}"></i>
+
+                <div class="modal fade" id="editYukModal_{{ item.id }}" tabindex="-1" aria-labelledby="editModalLabel"
+                  aria-hidden="true">
+                  <div class="modal-dialog">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title">Edit Item</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                          <span aria-hidden="true">&times;</span>
+                        </button>
+                      </div>
+                      <form id="editYukForm_{{ item.id }}">
+                        <div class="modal-body">
+
+                          <!-- Name Input -->
+                          <label for="edit-name">Name:</label>
+                          <input type="text" id="edit-name" name="name" class="form-control" value="{{ item.name }}">
+
+                          <!-- Category Dropdown -->
+                          <label for="edit-category" class="mt-2">Category:</label>
+                          <select id="edit-category" name="category_id" class="form-control">
+                            {% for category in texnika_all.data %}
+                            <option value="{{ category.id }}">{{ category.name }}</option>
+                            {% endfor %}
+                          </select>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                          <button type="button" class="btn btn-primary edit_btn" data-id="{{ item.id }}"
+                            data-formID="editYukForm_{{ item.id }}" data-endpoint="/api/yuk_turi/" data-rowID="rowYuk"
+                            data-redirectUrl="/admin">Submit
+                          </button>
+
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-1">
+      <button class="btn btn-secondary prev-page" table="yuk_turi" endpoint="/api/yuk_turi" {% if not
+        yuk_turi.pagination.prev_page %}disabled{% endif %}>
+        &laquo; Previous
+      </button>
+
+      <span class="align-self-center">Page <span class="current-page">{{ yuk_turi.pagination.current_page
+          }}</span></span>
+
+      <button class="btn btn-primary next-page" table="yuk_turi" endpoint="/api/yuk_turi" {% if not
+        yuk_turi.pagination.next_page %}disabled{% endif %}>
+        Next &raquo;
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- Texnika modal add -->
+<div class="modal fade" id="secondModal" tabindex="-1" role="dialog" aria-labelledby="secondModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="secondModalLabel">Add New Record</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Texnika qo'shish</p>
+        <form id="texnikaForm" method="POST">
+          <div class="form-group">
+            <label for="newInput" class="col-form-label">Texnika name</label>
+            <input type="text" class="form-control" id="newInput" name="nomi" required>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-success insert-btn" data-formID="texnikaForm" data-endpoint="/api/texnika"
+          redirectUrl="/admin">
+          qo'shish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Paramert modal add -->
+<div class="modal fade" id="thirdModal" tabindex="-1" role="dialog" aria-labelledby="thirdModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="thirdModalLabel">Add New Record</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Parametr qo'shish</p>
+        <form id="parametrForm" method="POST">
+          <div class="form-group">
+            <label for="newInput" class="col-form-label">parametr name</label>
+            <input type="text" class="form-control" id="newInput" name="nomi" required>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-success insert-btn" data-formID="parametrForm"
+          data-endpoint="/api/parametr" redirectUrl="/admin">
+          qo'shish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- texnika_yuk add -->
+<div class="modal fade" id="yukModal" tabindex="-1" role="dialog" aria-labelledby="yukLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="yukLabel">Add New Record</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="yukForm" method="POST">
+          <div class="form-group">
+            <label for="firma" class="col-form-label">Yuk turi:</label>
+            <input type="text" class="form-control" id="nomi" name="nomi" required>
+          </div>
+
+          <div class="form-group">
+            <label for="texnika_id" class="col-form-label">Texnika:</label>
+            <select class="form-control" id="texnika_id" name="texnika_id" required>
+              <option value="">---Tanlang Parametr---</option>
+              {% for item in texnika_all.data %}
+              <option value="{{ item.id }}">{{ item.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary insert-btn" data-formID="yukForm" data-endpoint="/api/yuk_turi"
+          id="submitfourForm" redirectUrl="/admin">Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  $(document).ready(function () {
+    // Initialize Bootstrap tooltips
+    $('[data-toggle="tooltip"]').tooltip();
+    $('.bnt').click(function () {
+      let id = $(this).attr('data-id');
+      let name;
+      $.get('/api/texnika/' + id, function (data) {
+        name = data.name;
+      });
+
+      $('#modalname #nomi').val(name);
+
+    });
+  });
+</script>
