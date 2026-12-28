@@ -1,4 +1,34 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
 venv/
 env/
+.venv/
+
+# Environment and secrets
 .env
-__pycache__/
+.env.*
+!.env.example
+
+# Packaging
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# SQLite clutter (keep the sample db.sqlite3 tracked)
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-journal
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

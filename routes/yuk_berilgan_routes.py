@@ -110,16 +110,19 @@ def add_yuk_berilgan():
         WHERE id = ?
     """
 
-# {'main_yuk_id': '45',  +
-# 'main_user_name': 'FAYZULLAYEV AZIZBEK',  ++
-# 'yuk_user_id': '3042311067',  ++
-# 'measurement_2': 'KIBRIYEV ABDURAXMON',  --
-# 'measurement_1': '100.0', +
-# 'measurement_2': '', +
-# 'inventar': '', +
-# 'firma': 'Avtech', 
-# 'yuk_turi': 'Kabel', 
-# 'parametr': '4GB'}
+    # Example payload uses fictional demo values only:
+    # {
+    #   "main_yuk_id": "1",
+    #   "main_user_name": "Demo User",
+    #   "yuk_user_id": "1002",
+    #   "measurement_1": "10.0",
+    #   "measurement_2": "1.0",
+    #   "inventar": "INV-0001",
+    #   "firma": "Sample Co",
+    #   "yuk_turi": "Cable",
+    #   "parametr": "4GB",
+    #   "sector": "Demo"
+    # }
 
     m1, m2 = float(data["measurement_1"]), float(data["measurement_2"])
     if m1 < m2:

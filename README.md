@@ -1,77 +1,108 @@
-## storage-site (public version)
+# University Equipment Inventory
 
-This is the public, GitHub-friendly version of the `storage-site` Flask app.
-All organization-specific OAuth/authentication has been removed, but the UI pages and APIs remain functional.
+A Flask web app for tracking university equipment and inventory assignments. Staff can browse stock, record issued items, and maintain lookup tables from a dashboard backed by SQLite and a JSON REST API.
 
-### Features
+## Features
 
-- Web UI pages:
-  - `/` – main dashboard (`main.html`) for managing `main_yuk`
-  - `/yuk` – yuk dashboard (`yuk_berilgan.html`)
-  - `/admin` – admin page (`admin_page.html`)
-- JSON APIs for:
-  - `main_yuk`, `yuk_berilgan`
-  - `yuk_turi`, `parametr`, `texnika`
-  - HEMIS-related helper endpoints (optional; require external HEMIS API)
-- Swagger UI at `/swagger`
+- Flask dashboard for inventory records, issued items, and admin lookup tables
+- SQLite storage with a sample database so the app runs locally out of the box
+- REST APIs for inventory, issued items, item types, parameters, and categories
+- Swagger UI for exploring and trying the API
+- Optional HEMIS integration for looking up staff and departments when credentials are configured
 
-### Authentication model (public version)
+## Tech stack
 
-In this public version there is **no login**:
+- **Backend:** Python 3.10+, Flask, Flask-CORS, Gunicorn
+- **Database:** SQLite
+- **API docs:** flask-swagger-ui (OpenAPI spec in `frontend/static/swagger.json`)
+- **Frontend:** Jinja templates, Bootstrap 4, jQuery, DataTables, SweetAlert2 (loaded from CDN)
 
-- `auth_middleware` is a **no-op** – all routes are accessible without sessions/tokens.
-- `user_func.get_userInfo()`:
-  - Reads the **first row** from the `users` table.
-  - Uses that as the “current user”, splitting the `name` field into `firstname` and `surname`.
-  - Falls back to a demo user (`Demo User`) if no users exist or on error.
+## Project structure
 
-This keeps all templates (e.g. `Hello {{ user_info.firstname }}`) working without OAuth.
-
-### Requirements
-
-Python 3.10+ recommended.
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
+```text
+.
+├── app.py                      # Flask application entry point
+├── requirements.txt
+├── db.sqlite3                  # Sample SQLite database (fictional demo data)
+├── db/                         # Database connection helpers
+├── routes/                     # Page and REST API blueprints
+├── swagger_config/             # Swagger UI setup
+├── hemis_calls.py              # Optional HEMIS API client
+├── frontend/
+│   ├── templates/              # Dashboard pages
+│   └── static/                 # App CSS, JS, images, and OpenAPI spec
+├── Procfile                    # Gunicorn process definition
+└── LICENSE
 ```
 
-### Environment variables
+## Local setup
 
-Create a `.env` file in the project root if you want to override defaults or use HEMIS APIs.
-
-Common variables:
-
-- `SECRET_KEY` – Flask secret key (optional; default: `dev-secret-change-me`)
-- `HEMIS_URL` – base URL for your HEMIS API (required for HEMIS-related endpoints)
-- `API_TOKEN` – bearer token for HEMIS API requests
-
-The sample `db.sqlite3` and `users` table are included so the app works out-of-the-box.
-
-### Running locally
-
-From the project root:
+Python 3.10 or newer is recommended.
 
 ```bash
-cd storage-site
+git clone https://github.com/azizbekfayzullayev/university-equipment-inventory.git
+cd university-equipment-inventory
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
 python app.py
 ```
 
 Then open:
 
-- `http://127.0.0.1:5000/` – main dashboard
-- `http://127.0.0.1:5000/yuk` – yuk dashboard
-- `http://127.0.0.1:5000/admin` – admin page
-- `http://127.0.0.1:5000/swagger` – Swagger UI
+- [http://127.0.0.1:5000/](http://127.0.0.1:5000/) — main inventory dashboard
+- [http://127.0.0.1:5000/yuk](http://127.0.0.1:5000/yuk) — issued-items dashboard
+- [http://127.0.0.1:5000/admin](http://127.0.0.1:5000/admin) — admin lookup tables
+- [http://127.0.0.1:5000/swagger](http://127.0.0.1:5000/swagger) — Swagger UI
 
-### Deploying (Gunicorn/Procfile)
+This public demo does not require login. The current user is taken from the first row of the sample `users` table.
 
-The provided `Procfile` is configured for Gunicorn:
+### Environment variables
+
+| Variable | Purpose |
+| --- | --- |
+| `SECRET_KEY` | Flask secret key. Defaults to a development value if unset. |
+| `HEMIS_URL` | Base URL for the optional HEMIS API. |
+| `API_TOKEN` | Bearer token for HEMIS API requests. |
+
+HEMIS endpoints return `503` until `HEMIS_URL` and `API_TOKEN` are set. The dashboards still work without them.
+
+## API overview
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` / `POST` | `/api/main_yuk` | List or create inventory records |
+| `GET` / `PUT` / `DELETE` | `/api/main_yuk/<id>` | Read, update, or delete one inventory record |
+| `GET` / `POST` | `/api/yuk_berilgan` | List or create issued-item records |
+| `GET` / `POST` | `/api/yuk_turi` | List or create item types |
+| `GET` / `POST` | `/api/parametr` | List or create parameters |
+| `GET` / `POST` | `/api/texnika` | List or create categories |
+| `GET` | `/api/hemis_user` | Optional HEMIS staff lookup |
+
+Full request and response details are available in Swagger UI at `/swagger`.
+
+## Screenshots
+
+Add screenshots here after capturing the running app:
+
+| Page | Preview |
+| --- | --- |
+| Main dashboard | `docs/screenshots/dashboard.png` |
+| Issued items | `docs/screenshots/issued-items.png` |
+| Admin panel | `docs/screenshots/admin.png` |
+| Swagger UI | `docs/screenshots/swagger.png` |
+
+## Deploying
+
+The included `Procfile` starts the app with Gunicorn:
 
 ```text
 web: gunicorn app:app
 ```
 
-You can deploy to any platform that supports a standard Python + Gunicorn + Procfile setup.
+Any host that supports Python, Gunicorn, and a Procfile can run this project.
 
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
